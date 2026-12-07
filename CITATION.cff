@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Exact Apollonian-Descartes-Soddy Sphere Packings, Mobius-Darboux-Lie Inversive Cones, and Ptolemy-Casey-Pappus-Fuss Circle Geometry"
+authors:
+  - family-names: Eriksson
+    given-names: Lluis
+    affiliation: "Independent Researcher, Östersund, Sweden"
+    email: "editor@airr.science"
+date-released: "2026-12-07"
+version: "1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+repository-code: "https://github.com/lluiseriksson/exact-apollonian-descartes-soddy-ptolemy-casey-inversive-geometry"
+keywords:
+  - Descartes circle theorem
+  - Apollonian gasket
+  - Soddy-Gosset sphere packing
+  - Soddy hexlet
+  - Darboux polyspherical coordinates
+  - Lie sphere geometry
+  - Ptolemy inequality
+  - Casey four-circle theorem
+  - Miquel four-circle theorem
+  - Pappus arbelos chain
+  - Steiner porism
+  - Ford circles
+  - Fuss bicentric closure
+  - Lean 4 formal verification

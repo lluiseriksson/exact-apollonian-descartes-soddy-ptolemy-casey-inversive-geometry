@@ -1,0 +1,404 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,top=1.9cm,bottom=1.9cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{placeins}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+
+\DeclareUrlCommand{\code}{\ttfamily\small}
+\DeclareUrlCommand{\codetbl}{\ttfamily\scriptsize}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}[theorem]{Remark}
+
+\definecolor{airrblue}{HTML}{1B4F72}
+\definecolor{airrred}{HTML}{922B21}
+\definecolor{airrgreen}{HTML}{1E8449}
+\definecolor{airrpurple}{HTML}{6C3483}
+
+\title{\textbf{Exact Apollonian--Descartes--Soddy Sphere Packings,}\\
+\textbf{M\"obius--Darboux--Lie Inversive Cones, and Ptolemy--Casey--Pappus--Fuss Circle Geometry}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \href{mailto:editor@airr.science}{editor@airr.science}}
+
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Classical theorems of circle and sphere packings, inversive geometry, concyclic configurations, and bicentric polygons are commonly treated through separate synthetic, trigonometric, or complex-analytic arguments. We unify five pillars of classical circle and sphere geometry under a single division-free polynomial, Gaussian-integer, and Minkowski--Lorentz algebraic framework, formalized standalone in zero-Mathlib Lean~4.36.0 (\code{-DwarningAsError=true}, zero \code{sorry}, core axioms only) across 26 audited theorems and cross-verified by an AST-audited zero-float SymPy and \code{pytest} suite. Specifically: (1)~for Descartes--Soddy--Gosset packings, we certify the $d=2$ Vieta involution and discriminant, Lagarias--Mallows--Wilks Complex Descartes and mixed bilinear invariance, $d=3$ integral bowl-of-integers involution, universal all-$d$ cleared Soddy--Gosset involution, an unconditional closed finite-state modular obstruction proving every curvature in the fundamental Apollonian gasket $(-1,2,2,3)$ lies in $\{2,3,6,11\}\pmod{12}$ (and $\{2,3,6,11,14,15,18,23\}\pmod{24}$), and the Apollonian $O(Q_D;\mathbb{Z})$ matrix isometry paired with the universal all-$N$ Coxeter--Wilker Gram operator inverse; (2)~we prove universal all-$d$ Darboux polyspherical Minkowski isometries $O(d+1,1)$, all-$d$ Lie sphere oriented-contact null quadrics $O(d+1,2)$, all-$d$ sphere inversion distance/cross-ratio invariance, M\"obius complex cross-ratio invariance over $\mathbb{Z}[i]$, and the all-$d$ Apollonius orthogonal sphere pencil; (3)~we prove the complex Ptolemy--Euler SOS and concyclic biconditional, equate the $4\times 4$ lifting determinant directly to $\mathrm{Im}\bigl((z_1-z_2)(z_3-z_4)\overline{(z_1-z_4)(z_2-z_3)}\bigr)$, factor Casey's $4\times 4$ tangent determinant into a Heron product, prove Casey's theorem rationally via stereographic parameterization, and establish Miquel's four-circle cross-ratio product identity; (4)~we certify the all-$n\in\mathbb{Z}$ Pappus arbelos chain tangency and height law $y_n=2nr_n$, Archimedes' twin circles, Soddy's 1936 hexlet period-$6$ recurrence and opposite-sum conservation $h_1+h_4=h_2+h_5=h_3+h_6=2(A+B+C)$, Steiner porism rational closures ($n=3,4,6$), and Ford--Farey tangency with mediant Descartes closure; and (5)~we prove Euler--Chapple ($n=3$), Fuss ($n=4,6$) bicentric bounds via explicit positive-coefficient polynomial identities, Monge's radical center and coaxal pencil conservation, all-$d$ Stewart--Apollonius midpoint-power laws, and the $5\times 5$ planar Cayley--Menger syzygy.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Descartes circle theorem; Apollonian gasket; Soddy--Gosset sphere packing; Soddy hexlet; Darboux polyspherical coordinates; Lie sphere geometry; Ptolemy inequality; Casey theorem; Miquel four-circle theorem; Pappus arbelos chain; Steiner porism; Ford circles; Fuss bicentric closure; Lean~4 formal verification.
+
+\section{Introduction}\label{sec:intro}
+
+Circle and sphere configurations sit at the crossroads of Euclidean metric geometry, indefinite orthogonal groups $O(d+1,1)$ and $O(d+1,2)$, complex projective transformations, and quadratic Diophantine arithmetic~\cite{Coxeter1968,Wilker1981,Pedoe1988,Cecil2008}. When expressed in division-free polynomial form over $\mathbb{Z}$ and $\mathbb{Z}[i]$, seemingly disparate geometric theorems collapse into compact algebraic identities: Vieta reflections of quadratic forms, Minkowski inner products of Darboux--Lie coordinate lifts, determinant factorizations, and finite-state modular invariants.
+
+This paper builds and formally verifies a cohesive 26-theorem corpus spanning five classical pillars:
+\begin{enumerate}
+  \item \textbf{Descartes--Soddy--Gosset packings, Apollonian $O(3,1;\mathbb{Z})$, and mod-$12$/mod-$24$ obstructions (Section~\ref{sec:descartes}):} Descartes ($d=2$)~\cite{Descartes1643}, Complex Descartes~\cite{LagariasMallowsWilks2002}, Soddy ($d=3$)~\cite{Soddy1936a,Soddy1937}, universal all-$d$ Gosset~\cite{Gosset1937}, unconditional finite-state modular obstructions for $(-1,2,2,3)$~\cite{GrahamLagariasMallowsWilksYan2003,FuchsSanden2011}, and the all-$N$ Coxeter--Wilker Gram inverse~\cite{Coxeter1968,Wilker1981}.
+  \item \textbf{Darboux--Lie inversive cones, sphere inversion, M\"obius, and Apollonius pencils (Section~\ref{sec:inversive}):} All-$d$ Darboux polyspherical coordinates~\cite{Darboux1872}, all-$d$ Lie sphere oriented contact~\cite{Lie1872,Cecil2008}, all-$d$ sphere inversion, M\"obius cross-ratio invariance, and all-$d$ Apollonius orthogonal pencils.
+  \item \textbf{Ptolemy, concyclic determinants, Casey's theorem, and Miquel's four-circle theorem (Section~\ref{sec:ptolemy}):} Complex Ptolemy--Euler SOS, the exact $4\times 4$ lifting determinant, Casey's $4\times 4$ Heron factorization and stereographic proof~\cite{Casey1866}, and Miquel's four-circle cross-ratio product~\cite{Miquel1838}.
+  \item \textbf{Pappus chains, Archimedes twins, Soddy's hexlet, Steiner porism, and Ford circles (Section~\ref{sec:chains}):} All-$n$ Pappus arbelos tangencies, Archimedes' twin circles, Soddy's 1936 hexlet~\cite{Soddy1936b,Soddy1937}, Steiner's porism ($n=3,4,6$)~\cite{Steiner1826}, and Ford--Farey circles~\cite{Ford1938}.
+  \item \textbf{Fuss bicentric closure, Monge radical axes, power-of-a-point, and Cayley--Menger syzygy (Section~\ref{sec:fuss}):} Euler--Chapple ($n=3$), Fuss ($n=4,6$)~\cite{Fuss1798}, Monge radical axes, all-$d$ Stewart--Apollonius midpoint power, and the $5\times 5$ planar Cayley--Menger determinant.
+\end{enumerate}
+
+Every theorem is machine-checked standalone in zero-Mathlib Lean~4.36.0 (\code{lean/ApollonianDescartesCaseyGeometry.lean}) with \code{-DwarningAsError=true}, zero \code{sorry}, and core axioms only, paired with an AST-audited zero-float SymPy and \code{pytest} suite. Section~\ref{sec:scope} specifies the exact scope boundary and real-extension lifting.
+
+\section{Descartes--Soddy--Gosset Packings and \texorpdfstring{$O(3,1;\mathbb{Z})$}{O(3,1;Z)} Arithmetic}\label{sec:descartes}
+
+For signed bends (curvatures) $b_1,\dots,b_{d+2}$, the Descartes--Soddy--Gosset quadratic form is
+\[
+Q_d(b_1,\dots,b_{d+2}) = d\sum_{i=1}^{d+2} b_i^2 - \left(\sum_{i=1}^{d+2} b_i\right)^2.
+\]
+
+\begin{theorem}[Descartes $d=2$ Vieta Involution and Discriminant]\label{thm:descartes2}
+\textup{(\codetbl{descartes_d2_vieta_involution_and_discriminant})} Writing $Q_2(b_1,b_2,b_3,b_4)=2\sum_{i=1}^4 b_i^2 - (\sum_{i=1}^4 b_i)^2$~\cite{Descartes1643} and $b_4' = 2(b_1+b_2+b_3) - b_4$,
+\begin{align*}
+2(b_1+b_2+b_3) - b_4' &= b_4, \qquad Q_2(b_1,b_2,b_3,b_4') = Q_2(b_1,b_2,b_3,b_4), \\
+b_4 b_4' + Q_2(b_1,b_2,b_3,b_4) &= 2(b_1^2+b_2^2+b_3^2) - (b_1+b_2+b_3)^2, \\
+Q_2(b_1,b_2,b_3,b_4) &= \bigl(b_4 - (b_1+b_2+b_3)\bigr)^2 - 4(b_1b_2 + b_2b_3 + b_3b_1).
+\end{align*}
+\end{theorem}
+
+\begin{theorem}[Complex Descartes and Mixed Bilinear Invariance]\label{thm:complex_descartes}
+\textup{(\codetbl{complex_descartes_and_mixed_bilinear_invariance})} For complex curvature-centers $w_k = u_k + iv_k$ ($k=1,\dots,4$)~\cite{LagariasMallowsWilks2002}, simultaneous Vieta reflection $(b_4',u_4',v_4') = \bigl(2\sum_{k=1}^3 b_k - b_4,\, 2\sum_{k=1}^3 u_k - u_4,\, 2\sum_{k=1}^3 v_k - v_4\bigr)$ preserves identically both real and imaginary parts of $2\sum_{k=1}^4 w_k^2 - (\sum_{k=1}^4 w_k)^2$ as well as both components of the mixed bilinear form $2\sum_{k=1}^4 b_k w_k - (\sum_{k=1}^4 b_k)(\sum_{k=1}^4 w_k)$.
+\end{theorem}
+
+\begin{theorem}[Soddy $d=3$ Integral Sphere Involution and Discriminant]\label{thm:soddy3}
+\textup{(\codetbl{soddy_d3_sphere_involution_and_discriminant})} Writing $S_4 = b_1+b_2+b_3+b_4$ and $b_5' = S_4 - b_5$~\cite{Soddy1936a,Soddy1937}, we have $S_4 - b_5' = b_5$, $Q_3(b_1,b_2,b_3,b_4,b_5') = Q_3(b_1,b_2,b_3,b_4,b_5)$, and
+\[
+2\,Q_3(b_1,b_2,b_3,b_4,b_5) = (2b_5 - S_4)^2 + 3\sum_{i=1}^4 b_i^2 - 6\sum_{1\le i<j\le 4} b_i b_j.
+\]
+\end{theorem}
+
+\begin{theorem}[Universal All-$d$ Soddy--Gosset Cleared Involution]\label{thm:alld_gosset}
+\textup{(\codetbl{all_d_soddy_gosset_cleared_involution})} For every $N \in \mathbb{N}$, arbitrary $d \in \mathbb{Z}$, sequence $b : \mathbb{N}\to\mathbb{Z}$, and $b_* \in \mathbb{Z}$, writing $S = \sum_{i=1}^N b_i$, $S_2 = \sum_{i=1}^N b_i^2$, and $b_*^{\mathrm{num}} = 2S - (d-1)b_*$~\cite{Gosset1937},
+\[
+d\bigl((d-1)^2 S_2 + (b_*^{\mathrm{num}})^2\bigr) - \bigl((d-1)S + b_*^{\mathrm{num}}\bigr)^2
+= (d-1)^2\bigl(d(S_2 + b_*^2) - (S + b_*)^2\bigr).
+\]
+\end{theorem}
+
+\begin{theorem}[Fundamental Apollonian Mod-$12$/Mod-$24$ Obstruction]\label{thm:mod24}
+\textup{(\codetbl{apollonian_fundamental_mod12_mod24_obstruction})}
+\begin{enumerate}
+  \item Every integer solution of $Q_2(a,b,c,d)=0$ satisfies $a+b+c+d \equiv 0 \pmod 2$.
+  \item Define the modular state predicate $\mathcal{F}(a,b,c,d)$ requiring that $\{a,b,c,d\} \bmod 4$ consists of two $2$'s and two $3$'s (all entries $\in\{2,3\}$ with sum $10$) and $\{a,b,c,d\} \bmod 3$ has all entries $\in\{0,2\}$ with sum $4$ or $6$. Then $\mathcal{F}(-1,2,2,3)$ holds, $\mathcal{F}$ is invariant under all four Apollonian generators $S_1,S_2,S_3,S_4$, and every entry $x$ in any state satisfying $\mathcal{F}$ obeys $x \bmod 12 \in \{2,3,6,11\}$ (hence $x \bmod 24 \in \{2,3,6,11,14,15,18,23\}$), unconditionally excluding $16$ of $24$ residue classes across the entire infinite packing~\cite{GrahamLagariasMallowsWilksYan2003,FuchsSanden2011}.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Apollonian $O(Q_D;\mathbb{Z})$ Matrix Isometry and All-$N$ Coxeter--Wilker Gram Inverse]\label{thm:o31}
+\textup{(\codetbl{apollonian_o31_matrix_isometry_and_coxeter_gram})} For $Q_D = 2I_4 - J_4$, we have $Q_D^2 = 4I_4$ and $S_k^T Q_D S_k = Q_D$ for all four Apollonian generators $S_1,S_2,S_3,S_4$. Moreover, for every $N \in \mathbb{N}$ and any sequence $x : \mathbb{N}\to\mathbb{Z}$, defining $(Gx)_i = 2x_i - \sum_{j=1}^N x_j$ and $(G_{\mathrm{adj}}y)_i = (N-2)y_i - \sum_{j=1}^N y_j$~\cite{Coxeter1968,Wilker1981}, both compositions satisfy $(G_{\mathrm{adj}}(Gx))_i = (G(G_{\mathrm{adj}}x))_i = 2(N-2)x_i$ identically.
+\end{theorem}
+
+\section{Darboux--Lie Inversive Cones, Sphere Inversion, and M\"obius Geometry}\label{sec:inversive}
+
+Associating a $d$-sphere $(c,r)$ with cleared Darboux polyspherical coordinates~\cite{Darboux1872} $v=(t_0,t_1,2c) = (1-\|c\|^2+r^2,\,1+\|c\|^2-r^2,\,2c)$ linearizes tangency, orthogonality, and inversive distance in $\mathbb{R}^{d+1,1}$.
+
+\begin{theorem}[All-$d$ Darboux Polyspherical Minkowski Isometry]\label{thm:darboux}
+\textup{(\codetbl{all_d_darboux_polyspherical_inversive_distance})} For every $d \in \mathbb{N}$ and any two spheres $(c^{(1)},r_1), (c^{(2)},r_2)$ in $\mathbb{Z}^d$, with Minkowski quadratic form $L(v) = t_0^2 + 4\|c\|^2 - t_1^2$ and bilinear form $B_L(v^{(1)},v^{(2)}) = t_{01}t_{02} + 4\langle c^{(1)},c^{(2)}\rangle - t_{11}t_{12}$,
+\[
+L(v^{(1)}) = 4r_1^2, \qquad B_L(v^{(1)},v^{(2)}) = 2\bigl(r_1^2 + r_2^2 - \|c^{(1)}-c^{(2)}\|^2\bigr),
+\]
+certifying external tangency ($B_L = -4r_1 r_2 \iff \|c^{(1)}-c^{(2)}\|^2 = (r_1+r_2)^2$), internal tangency ($B_L = 4r_1 r_2 \iff \|c^{(1)}-c^{(2)}\|^2 = (r_1-r_2)^2$), and orthogonality ($B_L = 0 \iff \|c^{(1)}-c^{(2)}\|^2 = r_1^2+r_2^2$).
+\end{theorem}
+
+\begin{theorem}[All-$d$ Lie Sphere Oriented-Contact Null Cone]\label{thm:lie}
+\textup{(\codetbl{all_d_lie_sphere_oriented_contact_null_cone})} Appending the signed radius $2r$ embeds every oriented $d$-sphere onto the Lie null quadric in $\mathbb{R}^{d+1,2}$~\cite{Lie1872,Cecil2008}: $L(v^{(1)}) - (2r_1)^2 = 0$, and the Lie inner product $B_{\mathrm{Lie}} = B_L - 4r_1 r_2 = 2\bigl((r_1-r_2)^2 - \|c^{(1)}-c^{(2)}\|^2\bigr)$ vanishes if and only if $\|c^{(1)}-c^{(2)}\|^2 = (r_1-r_2)^2$.
+\end{theorem}
+
+\begin{theorem}[All-$d$ Sphere Inversion Distance and Cross-Ratio Law]\label{thm:inversion}
+\textup{(\codetbl{all_d_sphere_inversion_distance_and_cross_ratio})} For every $d \in \mathbb{N}$, inversion radius $R$, and vectors $x,y \in \mathbb{Z}^d$, writing $n_x = \|x\|^2$ and $n_y = \|y\|^2$,
+\[
+\sum_{i=1}^d \bigl(R^2 n_y x_i - R^2 n_x y_i\bigr)^2 = R^4\,n_x n_y \sum_{i=1}^d (x_i - y_i)^2,
+\]
+certifying exact invariance of the squared absolute cross-ratio under sphere inversion in all dimensions.
+\end{theorem}
+
+\begin{theorem}[M\"obius Complex Cross-Ratio Invariance]\label{thm:mobius}
+\textup{(\codetbl{mobius_complex_cross_ratio_invariance})} Over $\mathbb{Z}[i]$, for any $\alpha,\beta,\gamma,\delta,z_1,z_2,z_3,z_4$ with $\Delta = \alpha\delta - \beta\gamma$, the cleared M\"obius difference satisfies $(\alpha z_i+\beta)(\gamma z_j+\delta) - (\alpha z_j+\beta)(\gamma z_i+\delta) = \Delta(z_i-z_j)$, and both the cleared cross-ratio numerator and denominator scale identically by $\Delta^2$.
+\end{theorem}
+
+\begin{theorem}[All-$d$ Apollonius Orthogonal Sphere Pencil]\label{thm:apollonius}
+\textup{(\codetbl{all_d_apollonius_orthogonal_circle_pencil})} For every $d \in \mathbb{N}$, ratio $k$, and $A,B,C_0 \in \mathbb{Z}^d$, the cleared orthogonality deficit between the Apollonius sphere $\|P-A\|^2 = k^2\|P-B\|^2$ and the sphere centered at $C_0$ through $A$ satisfies
+\[
+\bigl\|(A - k^2 B) - (1-k^2)C_0\bigr\|^2 - k^2\|A-B\|^2 - (1-k^2)^2\|C_0-A\|^2
+= -k^2(1-k^2)\bigl(\|C_0-B\|^2 - \|C_0-A\|^2\bigr),
+\]
+vanishing identically for every sphere passing through both $A$ and $B$ ($\|C_0-A\|^2 = \|C_0-B\|^2$).
+\end{theorem}
+
+\section{Ptolemy, Concyclic Determinants, Casey, and Miquel Theorems}\label{sec:ptolemy}
+
+\begin{theorem}[Complex Ptolemy--Euler SOS and Concyclic Biconditional]\label{thm:ptolemy}
+\textup{(\codetbl{complex_ptolemy_euler_sos_and_concyclic_iff})} For $z_1,z_2,z_3,z_4 \in \mathbb{Z}[i]$, setting $u=(z_1-z_2)(z_3-z_4)$, $v=(z_1-z_4)(z_2-z_3)$, and $w=(z_1-z_3)(z_2-z_4)$, we have $u+v=w$, $|u|^2|v|^2 - \mathrm{Re}(u\bar{v})^2 = \mathrm{Im}(u\bar{v})^2 \ge 0$, $|w|^2 - |u|^2 - |v|^2 = 2\,\mathrm{Re}(u\bar{v})$, and
+\[
+(|w|^2 - |u|^2 - |v|^2)^2 = 4|u|^2|v|^2 \iff \mathrm{Im}(u\bar{v}) = 0.
+\]
+\end{theorem}
+
+\begin{theorem}[$4\times 4$ Concyclic Determinant Equals $\mathrm{Im}$ of Cross-Ratio]\label{thm:concyclic_det}
+\textup{(\codetbl{concyclic_four_by_four_det_equals_im_cross_ratio})} For all $(x_k,y_k)\in\mathbb{Z}^2$ ($k=1,\dots,4$) with $z_k = x_k + iy_k$,
+\[
+\det\begin{pmatrix}
+x_1^2+y_1^2 & x_1 & y_1 & 1\\
+x_2^2+y_2^2 & x_2 & y_2 & 1\\
+x_3^2+y_3^2 & x_3 & y_3 & 1\\
+x_4^2+y_4^2 & x_4 & y_4 & 1
+\end{pmatrix}
+= \mathrm{Im}\!\Bigl((z_1-z_2)(z_3-z_4)\overline{(z_1-z_4)(z_2-z_3)}\Bigr).
+\]
+\end{theorem}
+
+\begin{theorem}[Casey $4\times 4$ Tangent-Length Determinant Heron Factorization]\label{thm:casey_det}
+\textup{(\codetbl{casey_four_by_four_tangent_determinant_heron_factorization})} For the symmetric $4\times 4$ matrix $T_{ij} = t_{ij}^2$ ($T_{ii}=0$) and $a=t_{12}t_{34}$, $b=t_{13}t_{24}$, $c=t_{14}t_{23}$~\cite{Casey1866},
+\[
+\det(T) = -(a+b+c)(-a+b+c)(a-b+c)(a+b-c).
+\]
+\end{theorem}
+
+\begin{theorem}[Rational Stereographic Proof of Casey's Four-Circle Theorem]\label{thm:casey_stereo}
+\textup{(\codetbl{casey_rational_stereographic_tangent_theorem})} For circles of radii $r_k$ internally tangent to $(0,0;R)$ at stereographic points $R(1-s_k^2, 2s_k)/(1+s_k^2)$ with $d_k = 1+s_k^2$ and cleared centers $C_k^{\mathrm{cl}} = (R-r_k)(1-s_k^2, 2s_k)$,
+\[
+\|d_2 C_1^{\mathrm{cl}} - d_1 C_2^{\mathrm{cl}}\|^2 - d_1^2 d_2^2(r_1-r_2)^2
+= 4 d_1 d_2 (R-r_1)(R-r_2)(s_1-s_2)^2.
+\]
+Since the vertex prefactors separate completely, Casey's identity $t_{12}t_{34}+t_{14}t_{23}=t_{13}t_{24}$ along $s_1 \le s_2 \le s_3 \le s_4$ reduces identically to Euler's identity $(s_2-s_1)(s_4-s_3)+(s_4-s_1)(s_3-s_2)=(s_3-s_1)(s_4-s_2)$.
+\end{theorem}
+
+\begin{theorem}[Miquel Four-Circle Cross-Ratio Product Identity]\label{thm:miquel}
+\textup{(\codetbl{miquel_four_circle_cross_ratio_product_identity})} For any eight complex points $A_1,\dots,A_4, B_1,\dots,B_4 \in \mathbb{Z}[i]$~\cite{Miquel1838},
+\[
+(A_1-B_1)(B_2-A_2)(A_3-B_3)(B_4-A_4) = (A_2-B_2)(B_3-A_3)(A_4-B_4)(B_1-A_1),
+\]
+and writing $N_k/D_k$ for the four Miquel-circle cross-ratios $m_k = \frac{(A_k-B_k)(B_{k+1}-A_{k+1})}{(A_k-A_{k+1})(B_{k+1}-B_k)}$ (mod~$4$), the cleared alternating product satisfies
+\[
+N_1 N_3 D_2 D_4\cdot (A_1-A_2)(A_3-A_4)(B_1-B_2)(B_3-B_4)
+= D_1 D_3 N_2 N_4\cdot (A_1-A_4)(A_2-A_3)(B_1-B_4)(B_2-B_3),
+\]
+certifying $(m_1 m_3)/(m_2 m_4) = \mathrm{CR}(A_1,A_2,A_3,A_4)\cdot \mathrm{CR}(B_1,B_2,B_3,B_4)$.
+\end{theorem}
+
+\section{Pappus Chains, Archimedes Twins, Soddy's Hexlet, Steiner Porism, and Ford Circles}\label{sec:chains}
+
+\begin{theorem}[All-$n$ Pappus Arbelos Chain Tangency and Height Law]\label{thm:pappus}
+\textup{(\codetbl{pappus_arbelos_chain_all_n_tangency_and_height_law})} In an arbelos with inner diameters $a,b$ (outer diameter $a+b$), set $D_n = a^2 + ab + b^2 n^2$, $2D_n r_n = ab(a+b)$, $2D_n x_n = a(a+b)(2a+b)$, and $y_n = 2nr_n$. Then for EVERY $n \in \mathbb{Z}$, the circle $C_n$ is simultaneously internally tangent to the outer semicircle, externally tangent to the left inner semicircle, and externally tangent to $C_{n+1}$ (all three cleared polynomial equations vanish identically).
+\end{theorem}
+
+\begin{theorem}[Archimedes Twin Circles Equal Radius and Altitudes]\label{thm:archimedes}
+\textup{(\codetbl{archimedes_twin_circles_equal_radius_and_altitude})} Both left and right Archimedes twin circles in an arbelos of diameters $a,b$ share identical radius $r_A = \frac{ab}{2(a+b)}$ (cleared by $2(a+b)$), satisfying exact tangency to the dividing line $x=a$, outer semicircle, and their respective inner semicircles, with squared altitudes $y_L^2 = \frac{a^2 b}{a+b}$, $y_R^2 = \frac{a b^2}{a+b}$, and $y_L^2 + y_R^2 = ab$.
+\end{theorem}
+
+\begin{theorem}[Soddy 1936 Hexlet Period-$6$ and Opposite-Sum Conservation]\label{thm:hexlet}
+\textup{(\codetbl{soddy_hexlet_period_six_and_opposite_sum_conservation})} Iterating the 3D Soddy--Gosset recurrence $h_{k+2} = A+B+C + h_{k+1} - h_k$ around three mutually tangent core spheres $(A,B,C)$~\cite{Soddy1936b,Soddy1937}: (i)~preserves $Q_3(A,B,C,h_k,h_{k+1}) = Q_3(A,B,C,h_1,h_2)$ at every step; (ii)~closes identically with period~$6$ ($h_7 = h_1$ and $h_8 = h_2$); and (iii)~conserves all three opposite-pair curvature sums $h_1+h_4 = h_2+h_5 = h_3+h_6 = 2(A+B+C)$.
+\end{theorem}
+
+\begin{theorem}[Steiner Porism Rational Inversive Closures $n=3,4,6$]\label{thm:steiner}
+\textup{(\codetbl{steiner_porism_rational_inversive_closures_n3_n4_n6})} For nested circles of radii $R,r$ and center separation $d$, the Steiner porism inversive-distance condition $\delta = \frac{R^2+r^2-d^2}{2Rr} = 1 + 2\tan^2(\pi/n)$~\cite{Steiner1826} at $n=3,4,6$ takes the exact cleared forms
+\begin{align*}
+n=3\ (\delta=7):&\quad R^2+r^2-d^2 = 14Rr \iff (R-r)^2 = d^2 + 12Rr, \\
+n=4\ (\delta=3):&\quad R^2+r^2-d^2 = 6Rr \iff (R-r)^2 = d^2 + 4Rr, \\
+n=6\ (\delta=5/3):&\quad 3(R^2+r^2-d^2) = 10Rr \iff 3(R-r)^2 = 3d^2 + 4Rr,
+\end{align*}
+and for $n=6$ with $d=0$ and $0 < r < R$, necessarily $R = 3r$.
+\end{theorem}
+
+\begin{theorem}[Ford--Farey Tangency and Mediant Descartes Identity]\label{thm:ford}
+\textup{(\codetbl{ford_circle_farey_tangency_and_mediant_descartes})} For Ford circles $F(p_1/q_1)$ and $F(p_2/q_2)$~\cite{Ford1938} (centers $(p_k/q_k, 1/(2q_k^2))$, radii $1/(2q_k^2)$), the cleared tangency deficit satisfies
+\[
+\bigl(2q_1 q_2(p_1 q_2 - p_2 q_1)\bigr)^2 + (q_2^2 - q_1^2)^2 - (q_2^2 + q_1^2)^2
+= 4q_1^2 q_2^2\bigl((p_1 q_2 - p_2 q_1)^2 - 1\bigr),
+\]
+vanishing for $q_1, q_2 \ne 0$ iff $|p_1 q_2 - p_2 q_1| = 1$. Moreover, the Farey mediant bend $2(q_1+q_2)^2$ satisfies Descartes' equation with the real axis ($b_0=0$) identically: $Q_2\bigl(0,\,2q_1^2,\,2q_2^2,\,2(q_1+q_2)^2\bigr) = 0$.
+\end{theorem}
+
+\section{Fuss Bicentric Closure, Radical Axes, and Planar Cayley--Menger Syzygy}\label{sec:fuss}
+
+\begin{theorem}[Euler--Chapple ($n=3$) and Fuss ($n=4$) Bicentric SOS]\label{thm:fuss4}
+\textup{(\codetbl{euler_chapple_and_fuss_n4_bicentric_sos})} For $R > 0$:
+\begin{enumerate}
+  \item If $R^2 - 2Rr = d^2$, then $2r \le R$, with equality iff $d=0$.
+  \item $(R^2 - 2r^2)(R^2+d^2) - d^2(3R^2-d^2) = (R^2-d^2)^2 - 2r^2(R^2+d^2)$; hence whenever Fuss's bicentric quadrilateral relation $(R^2-d^2)^2 = 2r^2(R^2+d^2)$~\cite{Fuss1798} holds with $0 \le d \le R$, we have $2r^2 \le R^2$, with equality iff $d=0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Fuss $n=6$ Bicentric Hexagon Normal Form and Sharp Bound]\label{thm:fuss6}
+\textup{(\codetbl{fuss_n6_bicentric_hexagon_exact_bound})} Setting $F_6(R,r,d) = 3(R^2-d^2)^4 - 4r^2(R^2+d^2)(R^2-d^2)^2 - 16r^4 d^2 R^2$~\cite{Fuss1798} and $t = R^2 - d^2$,
+\begin{align*}
+4 F_6(R,r,d) &+ 12 d^2\bigl(6t^3 + 11t^2 d^2 + 9t d^4 + 3d^6\bigr) \\
+&= (3R^2 - 4r^2)\bigl(4(R^2+d^2)t^2 + 4d^2 R^2(3R^2+4r^2)\bigr),
+\end{align*}
+and under $R=u+v$, $d=u-v$, $r=2uv$ (so $u=r/(R-d)$, $v=r/(R+d)$), $F_6 = 256u^4v^4\bigl(3 - 2(u^2+v^2) - (u^2-v^2)^2\bigr)$. Consequently, if $F_6(R,r,d)=0$ and $0 \le d < R$, then $4r^2 \le 3R^2$, with equality iff $d=0$.
+\end{theorem}
+
+\begin{theorem}[Monge Radical-Axis Concurrence and Coaxal Pencil Conservation]\label{thm:radical}
+\textup{(\codetbl{radical_axis_concurrence_and_coaxal_power_pencil})} For three circles with powers $P_k(x,y) = (x-c_{kx})^2+(y-c_{ky})^2-r_k^2$, $(P_1-P_2)+(P_2-P_3)=P_1-P_3$ (proving concurrence of radical axes), and $w_1 P_1 + w_2 P_2 = (w_1+w_2)P_1 + w_2(P_2-P_1)$, so every point on the radical axis $P_1=P_2$ retains identical power $P_1$ across every affine coaxal combination $w_1+w_2=1$.
+\end{theorem}
+
+\begin{theorem}[All-$d$ Stewart--Apollonius Midpoint-Power Identity]\label{thm:stewart}
+\textup{(\codetbl{all_d_power_of_point_and_orthogonal_circle_criterion})} For every $d \in \mathbb{N}$, $P,A,B \in \mathbb{Z}^d$, and radius $r$,
+\begin{align*}
+2\bigl(\|P-A\|^2 + \|P-B\|^2\bigr) &= \|2P - (A+B)\|^2 + \|A-B\|^2, \\
+2\bigl((\|P-A\|^2 - r^2) + (\|P-B\|^2 - r^2)\bigr) &= \bigl(\|2P - (A+B)\|^2 - 4r^2\bigr) + \|A-B\|^2.
+\end{align*}
+\end{theorem}
+
+\begin{theorem}[Four-Point Planar Cayley--Menger Syzygy]\label{thm:cm4}
+\textup{(\codetbl{ptolemaic_cayley_menger_six_edge_identity})} For arbitrary planar points $(x_1,y_1),\dots,(x_4,y_4)\in\mathbb{Z}^2$ with squared distances $d_{ij}=(x_i-x_j)^2+(y_i-y_j)^2$, the $5\times 5$ Cayley--Menger determinant $\det(\mathrm{CM}_4(d_{ij}))$ vanishes identically.
+\end{theorem}
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.90\linewidth,
+  height=5.5cm,
+  xlabel={Pappus chain index $n$},
+  ylabel={Normalized ratio $r_n/R$ and $y_n/R$},
+  title={\textbf{A.} Pappus Arbelos Chain ($a/b \in \{1, 2\}$)},
+  xmin=0, xmax=10,
+  ymin=0, ymax=0.92,
+  grid=major,
+  grid style={dashed, gray!35},
+  legend pos=north east,
+  legend style={font=\scriptsize, fill=white, fill opacity=0.9},
+  label style={font=\small},
+  title style={font=\small},
+  tick label style={font=\scriptsize}
+]
+\addplot[airrblue, very thick] coordinates {
+(0.0,0.5) (0.5,0.444444) (1.0,0.333333) (1.5,0.235294) (2.0,0.166667) (2.5,0.121212) (3.0,0.0909091) (3.5,0.0701754) (4.0,0.0555556) (4.5,0.0449438) (5.0,0.037037) (5.5,0.0310078) (6.0,0.0263158) (6.5,0.0225989) (7.0,0.0196078) (7.5,0.0171674) (8.0,0.0151515) (8.5,0.013468) (9.0,0.0120482) (9.5,0.0108401) (10.0,0.00980392)
+};
+\addlegendentry{$r_n/R\;(a/b=1)$}
+\addplot[airrblue, thick, dashed] coordinates {
+(0.0,0.0) (0.5,0.444444) (1.0,0.666667) (1.5,0.705882) (2.0,0.666667) (2.5,0.606061) (3.0,0.545455) (3.5,0.491228) (4.0,0.444444) (4.5,0.404494) (5.0,0.37037) (5.5,0.341085) (6.0,0.315789) (6.5,0.293785) (7.0,0.27451) (7.5,0.257511) (8.0,0.242424) (8.5,0.228956) (9.0,0.216867) (9.5,0.205962) (10.0,0.196078)
+};
+\addlegendentry{$y_n/R\;(a/b=1)$}
+\addplot[airrred, very thick] coordinates {
+(0.0,0.333333) (0.5,0.32) (1.0,0.285714) (1.5,0.242424) (2.0,0.2) (2.5,0.163265) (3.0,0.133333) (3.5,0.109589) (4.0,0.0909091) (4.5,0.0761905) (5.0,0.0645161) (5.5,0.0551724) (6.0,0.047619) (6.5,0.0414508) (7.0,0.0363636) (7.5,0.0321285) (8.0,0.0285714) (8.5,0.0255591) (9.0,0.0229885) (9.5,0.0207792) (10.0,0.0188679)
+};
+\addlegendentry{$r_n/R\;(a/b=2)$}
+\addplot[airrred, thick, dashed] coordinates {
+(0.0,0.0) (0.5,0.32) (1.0,0.571429) (1.5,0.727273) (2.0,0.8) (2.5,0.816327) (3.0,0.8) (3.5,0.767123) (4.0,0.727273) (4.5,0.685714) (5.0,0.645161) (5.5,0.606897) (6.0,0.571429) (6.5,0.53886) (7.0,0.509091) (7.5,0.481928) (8.0,0.457143) (8.5,0.434505) (9.0,0.413793) (9.5,0.394805) (10.0,0.377358)
+};
+\addlegendentry{$y_n/R\;(a/b=2)$}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.90\linewidth,
+  height=5.5cm,
+  xlabel={Normalized eccentricity $d/R$},
+  ylabel={Inradius-to-circumradius ratio $r/R$},
+  title={\textbf{B.} Bicentric Fuss \& Steiner Porism Curves},
+  xmin=0, xmax=1.0,
+  ymin=0, ymax=0.92,
+  grid=major,
+  grid style={dashed, gray!35},
+  legend pos=north east,
+  legend style={font=\scriptsize, fill=white, fill opacity=0.9},
+  label style={font=\small},
+  title style={font=\small},
+  tick label style={font=\scriptsize}
+]
+\addplot[airrgreen, very thick] coordinates {
+(0.0,0.866025) (0.04,0.861899) (0.08,0.849871) (0.12,0.830876) (0.16,0.806164) (0.2,0.777022) (0.24,0.744589) (0.28,0.709787) (0.32,0.673315) (0.36,0.635682) (0.4,0.597254) (0.44,0.558285) (0.48,0.518951) (0.52,0.479375) (0.56,0.439638) (0.6,0.399799) (0.64,0.359893) (0.68,0.319946) (0.72,0.279975) (0.76,0.23999) (0.8,0.199996) (0.84,0.159999) (0.88,0.12) (0.92,0.08) (0.96,0.04) (1.0,0.0)
+};
+\addlegendentry{Fuss $n=6\;(\le\sqrt{3}/2)$}
+\addplot[airrblue, very thick, dashed] coordinates {
+(0.0,0.707107) (0.04,0.705411) (0.08,0.700344) (0.12,0.69196) (0.16,0.680351) (0.2,0.66564) (0.24,0.647977) (0.28,0.627534) (0.32,0.604503) (0.36,0.579084) (0.4,0.551487) (0.44,0.521923) (0.48,0.490599) (0.52,0.45772) (0.56,0.423478) (0.6,0.388057) (0.64,0.351628) (0.68,0.314348) (0.72,0.276362) (0.76,0.237799) (0.8,0.198777) (0.84,0.159398) (0.88,0.119756) (0.92,0.0799306) (0.96,0.0399917) (1.0,0.0)
+};
+\addlegendentry{Fuss $n=4\;(\le 1/\sqrt{2})$}
+\addplot[airrred, very thick, dashdotted] coordinates {
+(0.0,0.5) (0.04,0.4992) (0.08,0.4968) (0.12,0.4928) (0.16,0.4872) (0.2,0.48) (0.24,0.4712) (0.28,0.4608) (0.32,0.4488) (0.36,0.4352) (0.4,0.42) (0.44,0.4032) (0.48,0.3848) (0.52,0.3648) (0.56,0.3432) (0.6,0.32) (0.64,0.2952) (0.68,0.2688) (0.72,0.2408) (0.76,0.2112) (0.8,0.18) (0.84,0.1472) (0.88,0.1128) (0.92,0.0768) (0.96,0.0392) (1.0,0.0)
+};
+\addlegendentry{Euler $n=3\;(\le 1/2)$}
+\addplot[airrpurple, very thick, dotted] coordinates {
+(0.0,0.333333) (0.04,0.332733) (0.08,0.330935) (0.12,0.327944) (0.16,0.323768) (0.2,0.318417) (0.24,0.311906) (0.28,0.304251) (0.32,0.295471) (0.36,0.285588) (0.4,0.274626) (0.44,0.262609) (0.48,0.249565) (0.52,0.235521) (0.56,0.220507) (0.6,0.204553) (0.64,0.187688) (0.68,0.169944) (0.72,0.151352) (0.76,0.131943) (0.8,0.111746) (0.84,0.090793) (0.88,0.069113) (0.92,0.0467353) (0.96,0.0236883) (1.0,0.0)
+};
+\addlegendentry{Steiner $n=6\;(\le 1/3)$}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{High-precision diagnostic curves computed verbatim by \texttt{compute\_fig1\_coords.py} (35-digit \texttt{mpmath}). \textbf{Panel~A:} Pappus arbelos chain normalized radius $r_n/R$ (solid) and altitude $y_n/R = 2n r_n/R$ (dashed) for $a/b=1$ (peak $y_{\max}/R = 1/\sqrt{2} \approx 0.7071$ at $n_*=\sqrt{2}\approx 1.4142$) and $a/b=2$ (peak $y_{\max}/R = \sqrt{2/3} \approx 0.8165$ at $n_*=\sqrt{6}\approx 2.4495$). \textbf{Panel~B:} Exact bicentric closure curves $r/R$ versus eccentricity $d/R$ for Fuss $n=6$, Fuss $n=4$, Euler $n=3$, and the Steiner $n=6$ porism ring, each descending monotonically from its concentric maximum ($d=0$) to $0$ as $d/R \to 1^-$.}
+\label{fig:inversive}
+\end{figure}
+\FloatBarrier
+
+\section{Formal Verification Audit, Scope Boundary, and Reproducibility}\label{sec:scope}
+
+All 26 theorems are verified in standalone zero-Mathlib Lean~4.36.0 (\code{lean/ApollonianDescartesCaseyGeometry.lean}) compiled under \code{-DwarningAsError=true} and audited 1:1 in \code{lean/AuditAxioms.lean} (core axioms \code{propext}, \code{Classical.choice}, \code{Quot.sound} only; zero \code{sorry}, zero \code{native_decide}, zero dead private lemmas). Exact symbolic and finite-state verification is provided by \code{scripts/verify_zero_float.py} and \code{tests/test_inversive_circle_geometry.py}, both enforced by a strict AST zero-float and zero-division gate banning every \code{/} and \code{/=} operator, float/complex literal, negative integer exponent, and numerical solver.
+
+\begin{remark}[Scope Boundary and Real-Extension Lifting]\label{rem:scope}
+The Lean~4.36.0 development works natively over $\mathbb{Z}$ and $\mathbb{Z}[i]$ (represented as \texttt{Int} $\times$ \texttt{Int}) with zero Mathlib dependency. Every algebraic identity in Theorems~\ref{thm:descartes2}--\ref{thm:alld_gosset} and \ref{thm:o31}--\ref{thm:cm4} is a universal polynomial identity over $\mathbb{Z}$, hence holds identically in every commutative ring (in particular $\mathbb{R}$ and $\mathbb{C}$). Every inequality and biconditional in Theorems~\ref{thm:ptolemy}, \ref{thm:steiner}, \ref{thm:ford}, \ref{thm:fuss4}, and \ref{thm:fuss6} uses purely ordered-domain reasoning (explicit squares, positive-factor products, and zero-divisor cancellation) with zero reliance on integer discreteness, hence lifts directly to any ordered field including $\mathbb{R}$. Theorem~\ref{thm:mod24} is intrinsically an integer modular-arithmetic theorem over $\mathbb{Z}$. Classical geometric corollaries noted in prose invoke standard external bridge steps outside the Lean $\mathbb{Z}$-kernel: real square roots for tangent/chord lengths (Theorems~\ref{thm:ptolemy}, \ref{thm:casey_stereo}), nonzero-denominator division for ratios and inversive distances (Theorems~\ref{thm:darboux}, \ref{thm:inversion}, \ref{thm:mobius}, \ref{thm:miquel}, \ref{thm:pappus}, \ref{thm:archimedes}, \ref{thm:ford}), and trigonometric verification of $1+2\tan^2(\pi/n)$ for Steiner chains (Theorem~\ref{thm:steiner}). Conversely, we do \emph{not} claim a proof of the local-to-global conjecture for integral Apollonian packings (cf.~\cite{FuchsSanden2011}) or Poncelet's full elliptic-curve closure theorem for general $n$.
+\end{remark}
+
+\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{8.3cm} >{\raggedright\arraybackslash}p{2.25cm} >{\raggedright\arraybackslash}p{4.8cm}@{}}
+\caption{Complete 1:1 Verification Matrix matching Theorems~1--26 to the standalone Lean~4.36.0 module (26/26 core-axiom audited, zero Mathlib).}\label{tab:audit}\\
+\toprule
+\textbf{\#} & \textbf{Lean~4.36.0 Theorem Identifier} & \textbf{Domain} & \textbf{Exact Algebraic Certificate} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{\#} & \textbf{Lean~4.36.0 Theorem Identifier} & \textbf{Domain} & \textbf{Exact Algebraic Certificate} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\scriptsize\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+1  & \codetbl{descartes_d2_vieta_involution_and_discriminant} & $b_1,\dots,b_4\in\mathbb{Z}$ & $Q_2$ invariance, Vieta, disc. \\
+2  & \codetbl{complex_descartes_and_mixed_bilinear_invariance} & $b_k,u_k,v_k\in\mathbb{Z}$ & Complex $Q_2$ + mixed form \\
+3  & \codetbl{soddy_d3_sphere_involution_and_discriminant} & $b_1,\dots,b_5\in\mathbb{Z}$ & 3D $Q_3$ involution + disc. \\
+4  & \codetbl{all_d_soddy_gosset_cleared_involution} & $\forall N\in\mathbb{N}, d\in\mathbb{Z}$ & Cleared $(d-1)^2 Q_d$ inv. \\
+5  & \codetbl{apollonian_fundamental_mod12_mod24_obstruction} & $a,b,c,d\in\mathbb{Z}$ & Parity + closed mod-$12/24$ FSM \\
+6  & \codetbl{apollonian_o31_matrix_isometry_and_coxeter_gram} & $\forall N\in\mathbb{N}$ & $Q_D^2=4I_4$ + all-$N$ Gram inv. \\
+7  & \codetbl{all_d_darboux_polyspherical_inversive_distance} & $\forall d\in\mathbb{N}$ & $O(d+1,1)$ $L=4r^2$, $B_L$ iff \\
+8  & \codetbl{all_d_lie_sphere_oriented_contact_null_cone} & $\forall d\in\mathbb{N}$ & $O(d+1,2)$ null + contact iff \\
+9  & \codetbl{all_d_sphere_inversion_distance_and_cross_ratio} & $\forall d\in\mathbb{N}$ & Cleared $R^4 n_x n_y\|x-y\|^2$ \\
+10 & \codetbl{mobius_complex_cross_ratio_invariance} & $\mathbb{Z}[i]^8$ & $\Delta^2$ cross-ratio scaling \\
+11 & \codetbl{all_d_apollonius_orthogonal_circle_pencil} & $\forall d\in\mathbb{N}$ & $-k^2(1-k^2)(d_{CB}-d_{CA})$ \\
+12 & \codetbl{complex_ptolemy_euler_sos_and_concyclic_iff} & $\mathbb{Z}[i]^4$ & Ptolemy--Euler + $\mathrm{Im}=0$ iff \\
+13 & \codetbl{concyclic_four_by_four_det_equals_im_cross_ratio} & $(\mathbb{Z}^2)^4$ & $\det_4 = \mathrm{Im}(u\bar{v})$ \\
+14 & \codetbl{casey_four_by_four_tangent_determinant_heron_factorization} & $t_{ij}\in\mathbb{Z}$ & $\det(T)=-(a+b+c)\cdots$ \\
+15 & \codetbl{casey_rational_stereographic_tangent_theorem} & $R,r_k,s_k\in\mathbb{Z}$ & Vertex-factored $t_{ij}^2$ + Euler \\
+16 & \codetbl{miquel_four_circle_cross_ratio_product_identity} & $\mathbb{Z}[i]^8$ & Core cancel + CR product \\
+17 & \codetbl{pappus_arbelos_chain_all_n_tangency_and_height_law} & $\forall a,b,n\in\mathbb{Z}$ & Outer, inner, $C_n\sim C_{n+1}$ \\
+18 & \codetbl{archimedes_twin_circles_equal_radius_and_altitude} & $a,b\in\mathbb{Z}$ & Equal $r_A$ + $y_L^2+y_R^2=ab$ \\
+19 & \codetbl{soddy_hexlet_period_six_and_opposite_sum_conservation} & $A,B,C,h_1,h_2$ & $Q_3$ inv., period $6$, $2S$ sums \\
+20 & \codetbl{steiner_porism_rational_inversive_closures_n3_n4_n6} & $R,r,d\in\mathbb{Z}$ & $n=3,4,6$ closures + $R=3r$ \\
+21 & \codetbl{ford_circle_farey_tangency_and_mediant_descartes} & $p_k,q_k\in\mathbb{Z}$ & Farey iff + mediant $Q_2=0$ \\
+22 & \codetbl{euler_chapple_and_fuss_n4_bicentric_sos} & $R>0, r, d$ & $2r\le R$ \& $2r^2\le R^2$ iff \\
+23 & \codetbl{fuss_n6_bicentric_hexagon_exact_bound} & $R,r,d,u,v\in\mathbb{Z}$ & Pos-coeff $4r^2\le 3R^2$ iff \\
+24 & \codetbl{radical_axis_concurrence_and_coaxal_power_pencil} & $\mathbb{Z}^{13}$ & Monge axis + coaxal power \\
+25 & \codetbl{all_d_power_of_point_and_orthogonal_circle_criterion} & $\forall d\in\mathbb{N}$ & All-$d$ Stewart midpoint power \\
+26 & \codetbl{ptolemaic_cayley_menger_six_edge_identity} & $(\mathbb{Z}^2)^4$ & $5\times 5$ $\det(\mathrm{CM}_4)=0$ \\
+\end{longtable}
+
+\paragraph{Acknowledgments and Verification Provenance.}
+This research was directed by Lluis Eriksson using Google Antigravity agentic workflows for algebraic synthesis, Lean~4.36.0 proof engineering, and symbolic validation. All 26 theorems are independently machine-checked by the standalone Lean~4.36.0 kernel (\code{-DwarningAsError=true}) and by the zero-float SymPy/\code{pytest} artifact suite archived at \url{https://github.com/lluiseriksson/exact-apollonian-descartes-soddy-ptolemy-casey-inversive-geometry}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

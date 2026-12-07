@@ -1,0 +1,7 @@
+name = "ApollonianDescartesCaseyGeometry"
+version = "1.0.0"
+defaultTargets = ["ApollonianDescartesCaseyGeometry"]
+
+[[lean_lib]]
+name = "ApollonianDescartesCaseyGeometry"
+moreLeanArgs = ["-DwarningAsError=true"]
