@@ -272,22 +272,30 @@ theorem apollonian_fundamental_mod12_mod24_obstruction (a b c d : Int) :
             hmod12 a ha4 ha3, hmod12 b hb4 hb3, hmod12 c hc4 hc3, hmod12 d hd4 hd3⟩
 
 /-- **Theorem 6** (`apollonian_o31_matrix_isometry_and_coxeter_gram`):
-    (i) Exact `O(Q_D; Z)` isometry for the Descartes quadratic matrix `Q_D = 2*I₄ - J₄`:
-        `Q_D^2 = 4*I₄` on every 4-vector `v`, and all four Apollonian generators `S₁, S₂, S₃, S₄`
-        preserve `descartesQ2`;
+    (i) Exact `O(Q_D; Z)` matrix and bilinear isometry for the Descartes quadratic matrix
+        `Q_D = 2*I₄ - J₄`: `Q_D^2 = 4*I₄` on every 4-vector `v`, and all four Apollonian
+        generators `S₁, S₂, S₃, S₄` preserve BOTH the quadratic form `descartesQ2` AND the
+        full symmetric bilinear form `B_QD(u, v) = uᵀ Q_D v = 2*⟨u, v⟩ - (∑u)(∑v)` for all
+        `u, v ∈ Z⁴` (certifying `S_kᵀ Q_D S_k = Q_D` directly without polarization);
     (ii) Universal all-`N` Coxeter-Wilker Gram operator inverse: for `N : Nat` and any `x : Nat → Int`,
          defining `(G x)_i = 2*x_i - ∑_{j=1}^N x_j` and `(G_adj y)_i = (N-2)*y_i - ∑_{j=1}^N y_j`,
          both compositions `(G_adj (G x))_i` and `(G (G_adj x))_i` equal `2*(N-2)*x_i` identically. -/
 theorem apollonian_o31_matrix_isometry_and_coxeter_gram
-    (v1 v2 v3 v4 : Int) (x : Nat → Int) (N i : Nat) :
+    (u1 u2 u3 u4 v1 v2 v3 v4 : Int) (x : Nat → Int) (N i : Nat) :
     let qv1 := v1 - v2 - v3 - v4;
     let qv2 := -v1 + v2 - v3 - v4;
     let qv3 := -v1 - v2 + v3 - v4;
     let qv4 := -v1 - v2 - v3 + v4;
+    let bQD := fun a1 a2 a3 a4 b1 b2 b3 b4 : Int =>
+      2 * (a1 * b1 + a2 * b2 + a3 * b3 + a4 * b4) - (a1 + a2 + a3 + a4) * (b1 + b2 + b3 + b4);
     (qv1 - qv2 - qv3 - qv4 = 4 * v1 ∧
      -qv1 + qv2 - qv3 - qv4 = 4 * v2 ∧
      -qv1 - qv2 + qv3 - qv4 = 4 * v3 ∧
      -qv1 - qv2 - qv3 + qv4 = 4 * v4) ∧
+    (bQD (2 * (u2 + u3 + u4) - u1) u2 u3 u4 (2 * (v2 + v3 + v4) - v1) v2 v3 v4 = bQD u1 u2 u3 u4 v1 v2 v3 v4 ∧
+     bQD u1 (2 * (u1 + u3 + u4) - u2) u3 u4 v1 (2 * (v1 + v3 + v4) - v2) v3 v4 = bQD u1 u2 u3 u4 v1 v2 v3 v4 ∧
+     bQD u1 u2 (2 * (u1 + u2 + u4) - u3) u4 v1 v2 (2 * (v1 + v2 + v4) - v3) v4 = bQD u1 u2 u3 u4 v1 v2 v3 v4 ∧
+     bQD u1 u2 u3 (2 * (u1 + u2 + u3) - u4) v1 v2 v3 (2 * (v1 + v2 + v3) - v4) = bQD u1 u2 u3 u4 v1 v2 v3 v4) ∧
     (descartesQ2 (2 * (v2 + v3 + v4) - v1) v2 v3 v4 = descartesQ2 v1 v2 v3 v4 ∧
      descartesQ2 v1 (2 * (v1 + v3 + v4) - v2) v3 v4 = descartesQ2 v1 v2 v3 v4 ∧
      descartesQ2 v1 v2 (2 * (v1 + v2 + v4) - v3) v4 = descartesQ2 v1 v2 v3 v4 ∧
@@ -307,6 +315,7 @@ theorem apollonian_o31_matrix_isometry_and_coxeter_gram
       have hc : ((r + 1 : Nat) : Int) = (r : Int) + 1 := by omega
       rw [hc]; grind
   refine ⟨⟨by grind, by grind, by grind, by grind⟩,
+          ⟨by grind, by grind, by grind, by grind⟩,
           ⟨by grind, by grind, by grind, by grind⟩, ?_⟩
   have h1 := hsum_lin 2 (sum1 x N) x N
   have h2 := hsum_lin ((N : Int) - 2) (sum1 x N) x N
@@ -973,40 +982,48 @@ theorem fuss_n6_bicentric_hexagon_exact_bound (R r d u v : Int) :
     · omega
 
 /-- **Theorem 24** (`radical_axis_concurrence_and_coaxal_power_pencil`):
-    Exact Monge radical-axis concurrence and coaxal pencil conservation:
+    Exact Monge radical-axis linearity, concurrence, and coaxal pencil conservation:
     for three circles `C_k = (c_{kx}, c_{ky}; r_k)` with powers `P_k(x, y) = (x-c_{kx})^2 + (y-c_{ky})^2 - r_k^2`,
-    (i) `(P₁ - P₂) + (P₂ - P₃) = P₁ - P₃` (if `P` lies on two radical axes, it lies on the third);
-    (ii) any weighted pencil combination satisfies `w₁*P₁ + w₂*P₂ = (w₁ + w₂)*P₁ + w₂*(P₂ - P₁)`,
-         so every point on the radical axis `P₁ = P₂` has identical power across the coaxal pencil
-         when `w₁ + w₂ = 1`. -/
+    (i) the quadratic terms `x^2 + y^2` cancel identically, yielding the linear radical-axis form;
+    (ii) `(P₁ - P₂) + (P₂ - P₃) = P₁ - P₃` (if `P` lies on two radical axes, it lies on the third);
+    (iii) any weighted pencil combination satisfies `w₁*P₁ + w₂*P₂ = (w₁ + w₂)*P₁ + w₂*(P₂ - P₁)`,
+          so every point on the radical axis `P₁ = P₂` has identical power across the coaxal pencil
+          when `w₁ + w₂ = 1`. -/
 theorem radical_axis_concurrence_and_coaxal_power_pencil
     (px py c1x c1y r1 c2x c2y r2 c3x c3y r3 w1 w2 : Int) :
     let P1 := (px - c1x) ^ 2 + (py - c1y) ^ 2 - r1 ^ 2;
     let P2 := (px - c2x) ^ 2 + (py - c2y) ^ 2 - r2 ^ 2;
     let P3 := (px - c3x) ^ 2 + (py - c3y) ^ 2 - r3 ^ 2;
+    (P1 - P2 = 2 * (c2x - c1x) * px + 2 * (c2y - c1y) * py
+               + ((c1x ^ 2 + c1y ^ 2 - r1 ^ 2) - (c2x ^ 2 + c2y ^ 2 - r2 ^ 2))) ∧
     (P1 - P2) + (P2 - P3) = P1 - P3 ∧
     (P1 = P2 → P2 = P3 → P1 = P3) ∧
     w1 * P1 + w2 * P2 = (w1 + w2) * P1 + w2 * (P2 - P1) ∧
     (P1 = P2 → w1 + w2 = 1 → w1 * P1 + w2 * P2 = P1) := by
   dsimp only
-  refine ⟨by omega, by intro h1 h2; omega, by grind, by intro h1 h2; rw [h1]; grind⟩
+  refine ⟨by grind, by omega, by intro h1 h2; omega, by grind, by intro h1 h2; rw [h1]; grind⟩
 
 /-- **Theorem 25** (`all_d_power_of_point_and_orthogonal_circle_criterion`):
     Universal all-dimension `d : Nat` Stewart-Apollonius midpoint-power identity and orthogonal
-    sphere power law:
-    for any `P, A, B : Nat → Int` in `Z^d`,
+    sphere power criterion:
+    for any `P, A, B : Nat → Int` in `Z^d` and radii `r, r₂ : Int`,
     (i) `2*(‖P - A‖^2 + ‖P - B‖^2) = ‖2*P - (A + B)‖^2 + ‖A - B‖^2`;
     (ii) for any radius `r`, the average power of `A` and `B` relative to `(P; r)` equals
          the doubled midpoint power plus one-quarter squared chord length:
-         `2*((‖P - A‖^2 - r^2) + (‖P - B‖^2 - r^2)) = (‖2*P - (A + B)‖^2 - 4*r^2) + ‖A - B‖^2`. -/
+         `2*((‖P - A‖^2 - r^2) + (‖P - B‖^2 - r^2)) = (‖2*P - (A + B)‖^2 - 4*r^2) + ‖A - B‖^2`;
+    (iii) two spheres `(P; r)` and `(A; r₂)` are orthogonal (`‖P - A‖^2 = r^2 + r₂^2`) iff
+          the power of center `A` with respect to `(P; r)` equals `r₂^2` (equivalently, the
+          power of center `P` with respect to `(A; r₂)` equals `r^2`). -/
 theorem all_d_power_of_point_and_orthogonal_circle_criterion
-    (P A B : Nat → Int) (r : Int) (d : Nat) :
+    (P A B : Nat → Int) (r r2 : Int) (d : Nat) :
     let dPA := sum1 (fun i => (P i - A i) ^ 2) d;
     let dPB := sum1 (fun i => (P i - B i) ^ 2) d;
     let dAB := sum1 (fun i => (A i - B i) ^ 2) d;
     let d2PM := sum1 (fun i => (2 * P i - A i - B i) ^ 2) d;
     2 * (dPA + dPB) = d2PM + dAB ∧
-    2 * ((dPA - r ^ 2) + (dPB - r ^ 2)) = (d2PM - 4 * r ^ 2) + dAB := by
+    2 * ((dPA - r ^ 2) + (dPB - r ^ 2)) = (d2PM - 4 * r ^ 2) + dAB ∧
+    (dPA = r ^ 2 + r2 ^ 2 ↔ dPA - r ^ 2 = r2 ^ 2) ∧
+    (dPA = r ^ 2 + r2 ^ 2 ↔ dPA - r2 ^ 2 = r ^ 2) := by
   dsimp only
   have hid : ∀ m : Nat,
       2 * (sum1 (fun i => (P i - A i) ^ 2) m + sum1 (fun i => (P i - B i) ^ 2) m)
@@ -1015,7 +1032,7 @@ theorem all_d_power_of_point_and_orthogonal_circle_criterion
     induction m with
     | zero => simp [sum1]
     | succ k ihk => rw [sum1, sum1, sum1, sum1]; grind
-  exact ⟨hid d, by have h := hid d; omega⟩
+  exact ⟨hid d, by have h := hid d; omega, by omega, by omega⟩
 
 /-- **Theorem 26** (`ptolemaic_cayley_menger_six_edge_identity`):
     Exact 4-point planar Cayley-Menger determinant vanishing theorem:

@@ -5,7 +5,7 @@ and Ptolemy-Casey-Pappus-Fuss Circle Geometry.
 Outputs verbatim TikZ/pgfplots coordinate lists for:
   Panel A: Pappus arbelos chain normalized radius r_n/R and altitude y_n/R vs n in [0, 10]
            for aspect ratios a/b in {1, 2}.
-  Panel B: Bicentric closure curves r/R vs eccentricity d/R in [0, 0.98] for
+  Panel B: Bicentric closure curves r/R vs eccentricity d/R in [0, 1.00] for
            Euler (n=3), Fuss (n=4), Fuss (n=6), and Steiner porism (n=6).
 """
 from __future__ import annotations

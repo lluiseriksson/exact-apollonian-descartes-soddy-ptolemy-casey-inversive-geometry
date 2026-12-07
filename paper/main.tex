@@ -101,8 +101,8 @@ d\bigl((d-1)^2 S_2 + (b_*^{\mathrm{num}})^2\bigr) - \bigl((d-1)S + b_*^{\mathrm{
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Apollonian $O(Q_D;\mathbb{Z})$ Matrix Isometry and All-$N$ Coxeter--Wilker Gram Inverse]\label{thm:o31}
-\textup{(\codetbl{apollonian_o31_matrix_isometry_and_coxeter_gram})} For $Q_D = 2I_4 - J_4$, we have $Q_D^2 = 4I_4$ and $S_k^T Q_D S_k = Q_D$ for all four Apollonian generators $S_1,S_2,S_3,S_4$. Moreover, for every $N \in \mathbb{N}$ and any sequence $x : \mathbb{N}\to\mathbb{Z}$, defining $(Gx)_i = 2x_i - \sum_{j=1}^N x_j$ and $(G_{\mathrm{adj}}y)_i = (N-2)y_i - \sum_{j=1}^N y_j$~\cite{Coxeter1968,Wilker1981}, both compositions satisfy $(G_{\mathrm{adj}}(Gx))_i = (G(G_{\mathrm{adj}}x))_i = 2(N-2)x_i$ identically.
+\begin{theorem}[Apollonian $O(Q_D;\mathbb{Z})$ Bilinear Isometry and All-$N$ Coxeter--Wilker Gram Inverse]\label{thm:o31}
+\textup{(\codetbl{apollonian_o31_matrix_isometry_and_coxeter_gram})} For $Q_D = 2I_4 - J_4$, we have $Q_D^2 = 4I_4$, and all four Apollonian generators $S_k$ (each replacing $b_k \mapsto 2\sum_{j\neq k}b_j - b_k$) preserve both $Q_2(v)=v^T Q_D v$ and the full symmetric bilinear form $B_{Q_D}(u,v)=u^T Q_D v = 2\langle u,v\rangle - (\sum u_j)(\sum v_j)$ for all $u,v\in\mathbb{Z}^4$ (certifying $S_k^T Q_D S_k = Q_D$ directly). Moreover, for every $N \in \mathbb{N}$ and any sequence $x : \mathbb{N}\to\mathbb{Z}$, defining $(Gx)_i = 2x_i - \sum_{j=1}^N x_j$ and $(G_{\mathrm{adj}}y)_i = (N-2)y_i - \sum_{j=1}^N y_j$~\cite{Coxeter1968,Wilker1981}, both compositions satisfy $(G_{\mathrm{adj}}(Gx))_i = (G(G_{\mathrm{adj}}x))_i = 2(N-2)x_i$ identically.
 \end{theorem}
 
 \section{Darboux--Lie Inversive Cones, Sphere Inversion, and M\"obius Geometry}\label{sec:inversive}
@@ -245,16 +245,17 @@ vanishing for $q_1, q_2 \ne 0$ iff $|p_1 q_2 - p_2 q_1| = 1$. Moreover, the Fare
 and under $R=u+v$, $d=u-v$, $r=2uv$ (so $u=r/(R-d)$, $v=r/(R+d)$), $F_6 = 256u^4v^4\bigl(3 - 2(u^2+v^2) - (u^2-v^2)^2\bigr)$. Consequently, if $F_6(R,r,d)=0$ and $0 \le d < R$, then $4r^2 \le 3R^2$, with equality iff $d=0$.
 \end{theorem}
 
-\begin{theorem}[Monge Radical-Axis Concurrence and Coaxal Pencil Conservation]\label{thm:radical}
-\textup{(\codetbl{radical_axis_concurrence_and_coaxal_power_pencil})} For three circles with powers $P_k(x,y) = (x-c_{kx})^2+(y-c_{ky})^2-r_k^2$, $(P_1-P_2)+(P_2-P_3)=P_1-P_3$ (proving concurrence of radical axes), and $w_1 P_1 + w_2 P_2 = (w_1+w_2)P_1 + w_2(P_2-P_1)$, so every point on the radical axis $P_1=P_2$ retains identical power $P_1$ across every affine coaxal combination $w_1+w_2=1$.
+\begin{theorem}[Monge Radical-Axis Linearity, Concurrence, and Coaxal Pencil Conservation]\label{thm:radical}
+\textup{(\codetbl{radical_axis_concurrence_and_coaxal_power_pencil})} For three circles with powers $P_k(x,y) = (x-c_{kx})^2+(y-c_{ky})^2-r_k^2$, the quadratic terms cancel identically to give the linear radical-axis equation $P_1-P_2 = 2(c_{2x}-c_{1x})x + 2(c_{2y}-c_{1y})y + ((c_{1x}^2+c_{1y}^2-r_1^2)-(c_{2x}^2+c_{2y}^2-r_2^2))$; furthermore $(P_1-P_2)+(P_2-P_3)=P_1-P_3$ (proving concurrence of radical axes), and $w_1 P_1 + w_2 P_2 = (w_1+w_2)P_1 + w_2(P_2-P_1)$, so every point on $P_1=P_2$ retains identical power $P_1$ across every affine coaxal combination $w_1+w_2=1$.
 \end{theorem}
 
-\begin{theorem}[All-$d$ Stewart--Apollonius Midpoint-Power Identity]\label{thm:stewart}
-\textup{(\codetbl{all_d_power_of_point_and_orthogonal_circle_criterion})} For every $d \in \mathbb{N}$, $P,A,B \in \mathbb{Z}^d$, and radius $r$,
+\begin{theorem}[All-$d$ Stewart--Apollonius Midpoint-Power and Orthogonal Sphere Criterion]\label{thm:stewart}
+\textup{(\codetbl{all_d_power_of_point_and_orthogonal_circle_criterion})} For every $d \in \mathbb{N}$, $P,A,B \in \mathbb{Z}^d$, and radii $r, r_2 \in \mathbb{Z}$,
 \begin{align*}
 2\bigl(\|P-A\|^2 + \|P-B\|^2\bigr) &= \|2P - (A+B)\|^2 + \|A-B\|^2, \\
-2\bigl((\|P-A\|^2 - r^2) + (\|P-B\|^2 - r^2)\bigr) &= \bigl(\|2P - (A+B)\|^2 - 4r^2\bigr) + \|A-B\|^2.
+2\bigl((\|P-A\|^2 - r^2) + (\|P-B\|^2 - r^2)\bigr) &= \bigl(\|2P - (A+B)\|^2 - 4r^2\bigr) + \|A-B\|^2,
 \end{align*}
+and spheres $(P;r)$ and $(A;r_2)$ are orthogonal ($\|P-A\|^2 = r^2 + r_2^2$) iff the power of $A$ with respect to $(P;r)$ equals $r_2^2$ (equivalently, the power of $P$ with respect to $(A;r_2)$ equals $r^2$).
 \end{theorem}
 
 \begin{theorem}[Four-Point Planar Cayley--Menger Syzygy]\label{thm:cm4}
@@ -339,7 +340,7 @@ and under $R=u+v$, $d=u-v$, $r=2uv$ (so $u=r/(R-d)$, $v=r/(R+d)$), $F_6 = 256u^4
 \end{axis}
 \end{tikzpicture}
 \end{minipage}
-\caption{High-precision diagnostic curves computed verbatim by \texttt{compute\_fig1\_coords.py} (35-digit \texttt{mpmath}). \textbf{Panel~A:} Pappus arbelos chain normalized radius $r_n/R$ (solid) and altitude $y_n/R = 2n r_n/R$ (dashed) for $a/b=1$ (peak $y_{\max}/R = 1/\sqrt{2} \approx 0.7071$ at $n_*=\sqrt{2}\approx 1.4142$) and $a/b=2$ (peak $y_{\max}/R = \sqrt{2/3} \approx 0.8165$ at $n_*=\sqrt{6}\approx 2.4495$). \textbf{Panel~B:} Exact bicentric closure curves $r/R$ versus eccentricity $d/R$ for Fuss $n=6$, Fuss $n=4$, Euler $n=3$, and the Steiner $n=6$ porism ring, each descending monotonically from its concentric maximum ($d=0$) to $0$ as $d/R \to 1^-$.}
+\caption{High-precision diagnostic curves computed verbatim by \texttt{compute\_fig1\_coords.py} (35-digit \texttt{mpmath}). \textbf{Panel~A:} Continuous rational envelope interpolating the discrete Pappus arbelos chain ($n\in\mathbb{Z}$), plotting normalized radius $r(n)/R$ (solid) and altitude $y(n)/R = 2n r(n)/R$ (dashed) for $a/b=1$ (envelope peak $y_{\max}/R = 1/\sqrt{2} \approx 0.7071$ at $n_*=\sqrt{2}\approx 1.4142$) and $a/b=2$ (envelope peak $y_{\max}/R = \sqrt{2/3} \approx 0.8165$ at $n_*=\sqrt{6}\approx 2.4495$). \textbf{Panel~B:} Exact bicentric closure curves $r/R$ versus eccentricity $d/R$ for Fuss $n=6$, Fuss $n=4$, Euler $n=3$, and the Steiner $n=6$ porism ring, each descending monotonically from its concentric maximum ($d=0$) to $0$ as $d/R \to 1^-$.}
 \label{fig:inversive}
 \end{figure}
 \FloatBarrier
@@ -349,7 +350,7 @@ and under $R=u+v$, $d=u-v$, $r=2uv$ (so $u=r/(R-d)$, $v=r/(R+d)$), $F_6 = 256u^4
 All 26 theorems are verified in standalone zero-Mathlib Lean~4.36.0 (\code{lean/ApollonianDescartesCaseyGeometry.lean}) compiled under \code{-DwarningAsError=true} and audited 1:1 in \code{lean/AuditAxioms.lean} (core axioms \code{propext}, \code{Classical.choice}, \code{Quot.sound} only; zero \code{sorry}, zero \code{native_decide}, zero dead private lemmas). Exact symbolic and finite-state verification is provided by \code{scripts/verify_zero_float.py} and \code{tests/test_inversive_circle_geometry.py}, both enforced by a strict AST zero-float and zero-division gate banning every \code{/} and \code{/=} operator, float/complex literal, negative integer exponent, and numerical solver.
 
 \begin{remark}[Scope Boundary and Real-Extension Lifting]\label{rem:scope}
-The Lean~4.36.0 development works natively over $\mathbb{Z}$ and $\mathbb{Z}[i]$ (represented as \texttt{Int} $\times$ \texttt{Int}) with zero Mathlib dependency. Every algebraic identity in Theorems~\ref{thm:descartes2}--\ref{thm:alld_gosset} and \ref{thm:o31}--\ref{thm:cm4} is a universal polynomial identity over $\mathbb{Z}$, hence holds identically in every commutative ring (in particular $\mathbb{R}$ and $\mathbb{C}$). Every inequality and biconditional in Theorems~\ref{thm:ptolemy}, \ref{thm:steiner}, \ref{thm:ford}, \ref{thm:fuss4}, and \ref{thm:fuss6} uses purely ordered-domain reasoning (explicit squares, positive-factor products, and zero-divisor cancellation) with zero reliance on integer discreteness, hence lifts directly to any ordered field including $\mathbb{R}$. Theorem~\ref{thm:mod24} is intrinsically an integer modular-arithmetic theorem over $\mathbb{Z}$. Classical geometric corollaries noted in prose invoke standard external bridge steps outside the Lean $\mathbb{Z}$-kernel: real square roots for tangent/chord lengths (Theorems~\ref{thm:ptolemy}, \ref{thm:casey_stereo}), nonzero-denominator division for ratios and inversive distances (Theorems~\ref{thm:darboux}, \ref{thm:inversion}, \ref{thm:mobius}, \ref{thm:miquel}, \ref{thm:pappus}, \ref{thm:archimedes}, \ref{thm:ford}), and trigonometric verification of $1+2\tan^2(\pi/n)$ for Steiner chains (Theorem~\ref{thm:steiner}). Conversely, we do \emph{not} claim a proof of the local-to-global conjecture for integral Apollonian packings (cf.~\cite{FuchsSanden2011}) or Poncelet's full elliptic-curve closure theorem for general $n$.
+The Lean~4.36.0 development works natively over $\mathbb{Z}$ and $\mathbb{Z}[i]$ (represented as \texttt{Int} $\times$ \texttt{Int}) with zero Mathlib dependency. Every algebraic identity in Theorems~\ref{thm:descartes2}--\ref{thm:alld_gosset} and \ref{thm:o31}--\ref{thm:cm4} is a universal polynomial identity over $\mathbb{Z}$, hence holds identically in every commutative ring (in particular $\mathbb{R}$ and $\mathbb{C}$). Every inequality and biconditional in Theorems~\ref{thm:darboux}, \ref{thm:lie}, \ref{thm:ptolemy}, \ref{thm:steiner}, \ref{thm:ford}, \ref{thm:fuss4}, \ref{thm:fuss6}, and \ref{thm:stewart} uses purely ordered-domain and characteristic-$\neq 2$ reasoning (explicit squares, positive-factor products, factor-$2$ cancellation, and zero-divisor cancellation) with zero reliance on integer discreteness, hence lifts directly to any ordered field including $\mathbb{R}$. Theorem~\ref{thm:mod24} is intrinsically an integer modular-arithmetic theorem over $\mathbb{Z}$. Classical geometric corollaries noted in prose invoke standard external bridge steps outside the Lean $\mathbb{Z}$-kernel: real square roots for tangent/chord lengths (Theorems~\ref{thm:ptolemy}, \ref{thm:casey_stereo}), nonzero-denominator division for ratios, centers, and inversive distances (Theorems~\ref{thm:darboux}, \ref{thm:inversion}, \ref{thm:mobius}, \ref{thm:apollonius}, \ref{thm:miquel}, \ref{thm:pappus}, \ref{thm:archimedes}, \ref{thm:ford}, \ref{thm:fuss6}), and trigonometric verification of $1+2\tan^2(\pi/n)$ for Steiner chains (Theorem~\ref{thm:steiner}). Conversely, we do \emph{not} claim results on the local-to-global principle for integral Apollonian packings (cf.~\cite{FuchsSanden2011}, where higher reciprocity obstructions are now known to arise) or Poncelet's full elliptic-curve closure theorem for general $n$.
 \end{remark}
 
 \begin{longtable}{@{}r >{\raggedright\arraybackslash}p{8.3cm} >{\raggedright\arraybackslash}p{2.25cm} >{\raggedright\arraybackslash}p{4.8cm}@{}}
@@ -372,7 +373,7 @@ The Lean~4.36.0 development works natively over $\mathbb{Z}$ and $\mathbb{Z}[i]$
 3  & \codetbl{soddy_d3_sphere_involution_and_discriminant} & $b_1,\dots,b_5\in\mathbb{Z}$ & 3D $Q_3$ involution + disc. \\
 4  & \codetbl{all_d_soddy_gosset_cleared_involution} & $\forall N\in\mathbb{N}, d\in\mathbb{Z}$ & Cleared $(d-1)^2 Q_d$ inv. \\
 5  & \codetbl{apollonian_fundamental_mod12_mod24_obstruction} & $a,b,c,d\in\mathbb{Z}$ & Parity + closed mod-$12/24$ FSM \\
-6  & \codetbl{apollonian_o31_matrix_isometry_and_coxeter_gram} & $\forall N\in\mathbb{N}$ & $Q_D^2=4I_4$ + all-$N$ Gram inv. \\
+6  & \codetbl{apollonian_o31_matrix_isometry_and_coxeter_gram} & $\forall N\in\mathbb{N}$ & $Q_D^2=4I_4$, $B_{Q_D}$, Gram inv. \\
 7  & \codetbl{all_d_darboux_polyspherical_inversive_distance} & $\forall d\in\mathbb{N}$ & $O(d+1,1)$ $L=4r^2$, $B_L$ iff \\
 8  & \codetbl{all_d_lie_sphere_oriented_contact_null_cone} & $\forall d\in\mathbb{N}$ & $O(d+1,2)$ null + contact iff \\
 9  & \codetbl{all_d_sphere_inversion_distance_and_cross_ratio} & $\forall d\in\mathbb{N}$ & Cleared $R^4 n_x n_y\|x-y\|^2$ \\
@@ -390,8 +391,8 @@ The Lean~4.36.0 development works natively over $\mathbb{Z}$ and $\mathbb{Z}[i]$
 21 & \codetbl{ford_circle_farey_tangency_and_mediant_descartes} & $p_k,q_k\in\mathbb{Z}$ & Farey iff + mediant $Q_2=0$ \\
 22 & \codetbl{euler_chapple_and_fuss_n4_bicentric_sos} & $R>0, r, d$ & $2r\le R$ \& $2r^2\le R^2$ iff \\
 23 & \codetbl{fuss_n6_bicentric_hexagon_exact_bound} & $R,r,d,u,v\in\mathbb{Z}$ & Pos-coeff $4r^2\le 3R^2$ iff \\
-24 & \codetbl{radical_axis_concurrence_and_coaxal_power_pencil} & $\mathbb{Z}^{13}$ & Monge axis + coaxal power \\
-25 & \codetbl{all_d_power_of_point_and_orthogonal_circle_criterion} & $\forall d\in\mathbb{N}$ & All-$d$ Stewart midpoint power \\
+24 & \codetbl{radical_axis_concurrence_and_coaxal_power_pencil} & $\mathbb{Z}^{13}$ & Linear axis, Monge, coaxal \\
+25 & \codetbl{all_d_power_of_point_and_orthogonal_circle_criterion} & $\forall d\in\mathbb{N}$ & All-$d$ Stewart + orth. power \\
 26 & \codetbl{ptolemaic_cayley_menger_six_edge_identity} & $(\mathbb{Z}^2)^4$ & $5\times 5$ $\det(\mathrm{CM}_4)=0$ \\
 \end{longtable}
 

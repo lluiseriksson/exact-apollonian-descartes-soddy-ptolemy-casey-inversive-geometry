@@ -426,7 +426,7 @@ def verify_section6_fuss_radical_power_cm() -> dict[str, Any]:
 
     # Thm 23: Fuss bicentric hexagon (n=6) normal form & positive-coefficient bound 4r^2 <= 3R^2
     f6 = 3 * (R**2 - d**2) ** 4 - 4 * r**2 * (R**2 + d**2) * (R**2 - d**2) ** 2 - 16 * r**4 * d**2 * R**2
-    # Express 4*f6 + 3*d^2*(6*t^3 + 11*t^2*d^2 + 9*t*d^4 + 3*d^6) in terms of (3*R^2 - 4*r^2) and t = R^2 - d^2!
+    # Express 4*f6 + 12*d^2*(6*t^3 + 11*t^2*d^2 + 9*t*d^4 + 3*d^6) in terms of (3*R^2 - 4*r^2) and t = R^2 - d^2!
     t = R**2 - d**2
     pos_tail = 12 * d**2 * (6 * t**3 + 11 * t**2 * d**2 + 9 * t * d**4 + 3 * d**6)
     gap_factor = (3 * R**2 - 4 * r**2) * (4 * (R**2 + d**2) * t**2 + 4 * d**2 * R**2 * (3 * R**2 + 4 * r**2))
@@ -443,7 +443,7 @@ def verify_section6_fuss_radical_power_cm() -> dict[str, Any]:
     p2 = (px - c2x) ** 2 + (py - c2y) ** 2 - r2**2
     p3 = (px - c3x) ** 2 + (py - c3y) ** 2 - r3**2
     assert sp.expand((p1 - p2) + (p2 - p3) - (p1 - p3)) == 0
-    # Coaxal pencil weighted combination (u + v) * Pow(P, C_mix) = u*Pow(P, C1) + v*Pow(P, C2) when center/radius² are affine
+    # Coaxal pencil weighted combination w1*P1 + w2*P2 = (w1 + w2)*P1 + w2*(P2 - P1) for affine circle-equation combinations (linear in C and ||C||^2 - r^2)
     w1, w2 = sp.symbols("w1 w2", real=True)
     assert sp.expand(w1 * p1 + w2 * p2 - (w1 + w2) * p1 - w2 * (p2 - p1)) == 0
 
