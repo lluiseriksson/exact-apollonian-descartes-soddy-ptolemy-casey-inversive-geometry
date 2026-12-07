@@ -1009,7 +1009,7 @@ theorem radical_axis_concurrence_and_coaxal_power_pencil
     for any `P, A, B : Nat → Int` in `Z^d` and radii `r, r₂ : Int`,
     (i) `2*(‖P - A‖^2 + ‖P - B‖^2) = ‖2*P - (A + B)‖^2 + ‖A - B‖^2`;
     (ii) for any radius `r`, the average power of `A` and `B` relative to `(P; r)` equals
-         the doubled midpoint power plus one-quarter squared chord length:
+         the midpoint power plus one-quarter squared chord length (cleared by 4):
          `2*((‖P - A‖^2 - r^2) + (‖P - B‖^2 - r^2)) = (‖2*P - (A + B)‖^2 - 4*r^2) + ‖A - B‖^2`;
     (iii) two spheres `(P; r)` and `(A; r₂)` are orthogonal (`‖P - A‖^2 = r^2 + r₂^2`) iff
           the power of center `A` with respect to `(P; r)` equals `r₂^2` (equivalently, the

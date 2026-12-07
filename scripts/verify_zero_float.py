@@ -442,12 +442,14 @@ def verify_section6_fuss_radical_power_cm() -> dict[str, Any]:
     p1 = (px - c1x) ** 2 + (py - c1y) ** 2 - r1**2
     p2 = (px - c2x) ** 2 + (py - c2y) ** 2 - r2**2
     p3 = (px - c3x) ** 2 + (py - c3y) ** 2 - r3**2
+    assert sp.expand((p1 - p2) - (2 * (c2x - c1x) * px + 2 * (c2y - c1y) * py + ((c1x**2 + c1y**2 - r1**2) - (c2x**2 + c2y**2 - r2**2)))) == 0
     assert sp.expand((p1 - p2) + (p2 - p3) - (p1 - p3)) == 0
     # Coaxal pencil weighted combination w1*P1 + w2*P2 = (w1 + w2)*P1 + w2*(P2 - P1) for affine circle-equation combinations (linear in C and ||C||^2 - r^2)
     w1, w2 = sp.symbols("w1 w2", real=True)
     assert sp.expand(w1 * p1 + w2 * p2 - (w1 + w2) * p1 - w2 * (p2 - p1)) == 0
 
     # Thm 25: All-d power-of-a-point orthogonal criterion & Stewart-Apollonius midpoint identity
+    rr1, rr2 = sp.symbols("rr1 rr2", real=True)
     for dim in range(1, 5):
         P = list(sp.symbols(f"pp1:{dim + 1}", real=True))
         A = list(sp.symbols(f"pa1:{dim + 1}", real=True))
@@ -457,6 +459,8 @@ def verify_section6_fuss_radical_power_cm() -> dict[str, Any]:
         dAB = sum((A[i] - B[i]) ** 2 for i in range(dim))
         d2PM = sum((2 * P[i] - A[i] - B[i]) ** 2 for i in range(dim))
         assert sp.expand(2 * (dPA + dPB) - (d2PM + dAB)) == 0
+        assert sp.expand(2 * ((dPA - rr1**2) + (dPB - rr1**2)) - ((d2PM - 4 * rr1**2) + dAB)) == 0
+        assert sp.expand((dPA - (rr1**2 + rr2**2)) - ((dPA - rr1**2) - rr2**2)) == 0
 
     # Thm 26: 4-point planar Cayley-Menger determinant vanishing identically over Z^2
     x1, y1, x2, y2, x3, y3, x4, y4 = sp.symbols("qx1 qy1 qx2 qy2 qx3 qy3 qx4 qy4", real=True)
